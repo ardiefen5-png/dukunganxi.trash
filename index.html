@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cerita komik (@xi.trash) — Dukungan</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --text: #161823;
+      --muted: #6e717c;
+      --line: #e8e8ec;
+      --accent: #fe2c55;
+      --accent-soft: #fff0f3;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #e9eaef;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 16px 10px 48px;
+    }
+
+    .phone-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      border-radius: 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar .handle { font-weight: 700; color: var(--text); font-size: 15px; }
+    .pill {
+      font-size: 11px;
+      background: var(--surface);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Profile Header */
+    .profile {
+      padding: 6px 16px 14px;
+      text-align: center;
+    }
+    .avatar-wrap {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--line);
+      background: var(--surface);
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .display-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+    .sub-handle {
+      margin: 2px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 12px;
+    }
+    .stat strong { display: block; font-size: 16px; }
+    .stat span { font-size: 12px; color: var(--muted); }
+
+    .bio {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 0 auto 12px;
+      max-width: 390px;
+      white-space: pre-line;
+    }
+    .bio a {
+      color: #0b57d0;
+      text-decoration: none;
+      font-weight: 600;
+      word-break: break-all;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--surface); color: var(--text); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tab {
+      padding: 11px 8px;
+      text-align: center;
+      color: var(--muted);
+      background: transparent;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--text);
+    }
+
+    /* Editable Caption Bar above Grid */
+    .editor-box {
+      margin: 12px 12px 10px;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+    }
+    .editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .editor-head .title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .editor-fields {
+      display: grid;
+      gap: 8px;
+    }
+    .editor-fields input,
+    .editor-fields textarea {
+      width: 100%;
+      border: 1px solid #d5d7df;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .editor-fields textarea {
+      resize: vertical;
+      min-height: 54px;
+    }
+    .editor-note {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Showcase Banner above Grid */
+    .showcase-header {
+      padding: 4px 12px 10px;
+    }
+    .showcase-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .showcase-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .showcase-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    /* Video/Image Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: #fff;
+      padding-bottom: 16px;
+    }
+    .tile {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #111;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .tile-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 18px 6px 6px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.78));
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Support Box */
+    .support-panel {
+      display: none;
+      padding: 16px;
+      text-align: center;
+    }
+    .support-panel.active { display: block; }
+    .qr-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .qr-card img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 10px;
+      background: #fff;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .merchant { font-weight: 800; font-size: 15px; }
+    .nmid { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .modal-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #111;
+    }
+    .modal-caption {
+      margin: 10px 0 12px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-shell">
+    <div class="topbar">
+      <span class="handle">@xi.trash</span>
+      <span class="pill">Halaman Dukungan</span>
+    </div>
+
+    <section class="profile">
+      <div class="avatar-wrap">
+        <img id="avatarImg" src="avatar.jpg" alt="Avatar cerita komik" onerror="this.src='assets/panel1.jpg'" />
+      </div>
+      <h1 class="display-name">cerita komik</h1>
+      <div class="sub-handle">@xi.trash</div>
+
+      <div class="stats">
+        <div class="stat"><strong>0</strong><span>Mengikuti</span></div>
+        <div class="stat"><strong>3.430</strong><span>Pengikut</span></div>
+        <div class="stat"><strong>63,7 rb</strong><span>Suka</span></div>
+      </div>
+
+      <p class="bio">akun yt: cerita komik | id: @xitrashyuan
+tiktok: cerita komik | id @xi.trash
+<a href="https://www.youtube.com/@xitrashyuan" target="_blank" rel="noopener">https://www.youtube.com/@xitrashyuan</a>
+semoga menikmati</p>
+
+      <div class="actions">
+        <button class="btn-primary" id="openQrBtn" type="button">Dukung via QRIS</button>
+        <button class="btn-soft" id="toggleEditorBtn" type="button">Edit Teks</button>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" id="tabGrid" type="button">Galeri Gambar</button>
+      <button class="tab" id="tabSupport" type="button">QRIS Resmi</button>
+    </div>
+
+    <div id="panelGrid">
+      <!-- Panel edit tulisan di atas bagian gambar -->
+      <section class="editor-box" id="editorBox">
+        <div class="editor-head">
+          <span class="title">Edit Tulisan Bagian Gambar</span>
+          <button class="btn-outline" id="resetTextBtn" type="button" style="padding:5px 10px;font-size:12px;">Reset</button>
+        </div>
+        <div class="editor-fields">
+          <input id="inputBadge" type="text" placeholder="Label kecil (mis. Episode Spesial)" />
+          <input id="inputTitle" type="text" placeholder="Judul di atas gambar" />
+          <textarea id="inputDesc" placeholder="Catatan singkat untuk penonton..."></textarea>
+        </div>
+        <div class="editor-note">Tersimpan otomatis di browser perangkat ini (localStorage). Untuk mengubah permanen di GitHub, salin teks ke HTML.</div>
+      </section>
+
+      <section class="showcase-header">
+        <span class="showcase-badge" id="outBadge">Komik & Crossover</span>
+        <h2 class="showcase-title" id="outTitle">Koleksi Panel Pilihan</h2>
+        <p class="showcase-desc" id="outDesc">Terima kasih sudah membaca. Dukungan sukarela disalurkan lewat QRIS resmi Kotoba han jue.</p>
+      </section>
+
+      <section class="grid" id="galleryGrid"></section>
+    </div>
+
+    <section class="support-panel" id="panelSupport">
+      <div class="qr-card">
+        <img src="qris.png" alt="QRIS Kotoba han jue" />
+        <div class="merchant">Kotoba han jue</div>
+        <div class="nmid">NMID: ID1026505118541 · A01</div>
+        <p class="showcase-desc" style="margin-top:8px;">
+          Dukungan untuk <strong>cerita komik</strong> (@xi.trash / @xitrashyuan) diproses melalui merchant QRIS resmi di atas.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="previewModal" aria-hidden="true">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="Preview" />
+      <p class="modal-caption" id="modalCaption"></p>
+      <button class="btn-primary" id="closeModalBtn" type="button">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    // Ganti daftar gambar di bawah sesuai file di repo GitHub Pages kamu
+    const ITEMS = [
+      { src: "assets/panel1.jpg", caption: "Crossover #1" },
+      { src: "assets/panel2.jpg", caption: "Crossover #2" },
+      { src: "assets/panel3.jpg", caption: "Crossover #3" },
+      { src: "assets/panel4.jpg", caption: "Panel #4" },
+      { src: "assets/panel5.jpg", caption: "Panel #5" },
+      { src: "assets/panel6.jpg", caption: "Panel #6" }
+    ];
+
+    const DEFAULTS = {
+      badge: "Komik & Crossover",
+      title: "Koleksi Panel Pilihan",
+      desc: "Terima kasih sudah membaca. Dukungan sukarela disalurkan lewat QRIS resmi Kotoba han jue."
+    };
+
+    const STORAGE_KEY = "cerita_komik_header_text_v1";
+
+    const inputBadge = document.getElementById("inputBadge");
+    const inputTitle = document.getElementById("inputTitle");
+    const inputDesc = document.getElementById("inputDesc");
+    const outBadge = document.getElementById("outBadge");
+    const outTitle = document.getElementById("outTitle");
+    const outDesc = document.getElementById("outDesc");
+    const editorBox = document.getElementById("editorBox");
+
+    function loadText() {
+      let data = { ...DEFAULTS };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") data = { ...data, ...saved };
+      } catch (_) {}
+      inputBadge.value = data.badge;
+      inputTitle.value = data.title;
+      inputDesc.value = data.desc;
+      syncText();
+    }
+
+    function syncText() {
+      const data = {
+        badge: inputBadge.value.trim() || DEFAULTS.badge,
+        title: inputTitle.value.trim() || DEFAULTS.title,
+        desc: inputDesc.value.trim() || DEFAULTS.desc
+      };
+      outBadge.textContent = data.badge;
+      outTitle.textContent = data.title;
+      outDesc.textContent = data.desc;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+    }
+
+    [inputBadge, inputTitle, inputDesc].forEach(el => el.addEventListener("input", syncText));
+
+    document.getElementById("resetTextBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      loadText();
+    });
+
+    document.getElementById("toggleEditorBtn").addEventListener("click", () => {
+      const hidden = editorBox.style.display === "none";
+      editorBox.style.display = hidden ? "block" : "none";
+    });
+
+    // Render grid
+    const grid = document.getElementById("galleryGrid");
+    const modal = document.getElementById("previewModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+
+    ITEMS.forEach(item => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.innerHTML = `<img src="${item.src}" alt="${item.caption}" /><div class="tile-caption">${item.caption}</div>`;
+      tile.addEventListener("click", () => {
+        modalImg.src = item.src;
+        modalCaption.textContent = item.caption;
+        modal.classList.add("open");
+      });
+      grid.appendChild(tile);
+    });
+
+    function openQrModal() {
+      modalImg.src = "qris.png";
+      modalCaption.textContent = "Kotoba han jue · NMID: ID1026505118541";
+      modal.classList.add("open");
+    }
+
+    document.getElementById("openQrBtn").addEventListener("click", openQrModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    // Tabs
+    const tabGrid = document.getElementById("tabGrid");
+    const tabSupport = document.getElementById("tabSupport");
+    const panelGrid = document.getElementById("panelGrid");
+    const panelSupport = document.getElementById("panelSupport");
+
+    tabGrid.addEventListener("click", () => {
+      tabGrid.classList.add("active");
+      tabSupport.classList.remove("active");
+      panelGrid.style.display = "block";
+      panelSupport.classList.remove("active");
+    });
+
+    tabSupport.addEventListener("click", () => {
+      tabSupport.classList.add("active");
+      tabGrid.classList.remove("active");
+      panelGrid.style.display = "none";
+      panelSupport.classList.add("active");
+    });
+
+    loadText();
+  </script>
+</body>
+</html>
