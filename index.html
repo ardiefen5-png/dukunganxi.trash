@@ -110,32 +110,9 @@
       word-break: break-all;
     }
 
-    .actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-soft { background: var(--surface); color: var(--text); }
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
-
     .tabs {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       font-size: 13px;
@@ -144,61 +121,28 @@
     .tab {
       padding: 11px 8px;
       text-align: center;
-      color: var(--text);
+      color: var(--muted);
       background: transparent;
+      border: 0;
       border-radius: 0;
-      border-bottom: 2px solid var(--text);
-    }
-
-    .editor-box {
-      margin: 12px 16px 0;
-      padding: 12px;
-      background: var(--surface);
-      border-radius: var(--radius);
-      border: 1px solid var(--line);
-      text-align: left;
-    }
-    .editor-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .editor-head .title {
-      font-size: 12px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
       font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
-    .editor-fields textarea {
-      width: 100%;
-      border: 1px solid #d5d7df;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-family: inherit;
-      background: #fff;
+    .tab.active {
       color: var(--text);
-      resize: vertical;
-      min-height: 54px;
-    }
-    .editor-note {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
+      border-bottom-color: var(--text);
     }
 
-    .support-panel {
-      padding: 16px;
-      text-align: center;
-    }
+    .panel { display: none; padding: 14px 16px 18px; }
+    .panel.active { display: block; }
+
     .qr-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
+      text-align: center;
     }
     .qr-card img {
       width: 100%;
@@ -213,9 +157,151 @@
     .qr-note {
       margin: 10px 0 0;
       font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
+      color: var(--text);
+      line-height: 1.5;
       white-space: pre-line;
+    }
+    .qr-fallback {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #b42318;
+      display: none;
+    }
+
+    /* Chat */
+    .chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .subtabs {
+      display: flex;
+      gap: 6px;
+    }
+    .subtab {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .subtab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .auth-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .auth-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .auth-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .auth-row input {
+      flex: 1 1 120px;
+      border: 1px solid #d5d7df;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-dark { background: var(--text); color: #fff; }
+    .btn-soft { background: #e6e7ec; color: var(--text); }
+    .auth-msg {
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chat-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fafafa;
+      padding: 10px;
+      max-height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .msg-author { font-weight: 700; color: var(--text); }
+    .msg-del {
+      border: 0;
+      background: transparent;
+      color: #b42318;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+    .chat-form {
+      display: flex;
+      gap: 6px;
+    }
+    .chat-form input {
+      flex: 1;
+      border: 1px solid #d5d7df;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .contact-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -243,71 +329,255 @@
 tiktok: cerita komik | id @xi.trash
 <a href="https://www.youtube.com/@xitrashyuan" target="_blank" rel="noopener">https://www.youtube.com/@xitrashyuan</a>
 semoga menikmati</p>
-
-      <div class="actions">
-        <button class="btn-soft" id="toggleEditorBtn" type="button">Edit Teks</button>
-      </div>
     </section>
 
     <div class="tabs">
-      <div class="tab">QRIS Resmi</div>
+      <button class="tab active" id="tabQris" type="button">QRIS Resmi</button>
+      <button class="tab" id="tabChat" type="button">Chat</button>
     </div>
 
-    <section class="editor-box" id="editorBox" style="display:none;">
-      <div class="editor-head">
-        <span class="title">Edit Tulisan di Atas QRIS</span>
-        <button class="btn-outline" id="resetTextBtn" type="button" style="padding:5px 10px;font-size:12px;">Reset</button>
-      </div>
-      <div class="editor-fields">
-        <textarea id="inputNote" placeholder="Tulis catatan singkat di bawah QRIS..."></textarea>
-      </div>
-      <div class="editor-note">Tersimpan otomatis di browser perangkat ini (localStorage).</div>
-    </section>
-
-    <section class="support-panel">
+    <!-- Tab 1: QRIS Resmi (Default) -->
+    <section class="panel active" id="panelQris">
       <div class="qr-card">
-        <img src="qris.png" alt="QRIS Kotoba han jue" />
+        <img id="qrisImg" src="qris.png" alt="QRIS Kotoba han jue" />
         <div class="merchant">Kotoba han jue</div>
         <div class="nmid">NMID: ID1026505118541 · A01</div>
-        <p class="qr-note" id="outNote">Scan QRIS di atas untuk mendukung cerita komik (@xi.trash).</p>
+        <p class="qr-note" id="qrisNote"></p>
+        <div class="qr-fallback" id="qrisFallback">
+          File QRIS belum ditemukan. Pastikan ada <code>qris.png</code> atau <code>qris.jpg</code> di folder yang sama dengan <code>index.html</code>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Chat (Publik / Grup Saran & Kontak Resmi Admin) -->
+    <section class="panel" id="panelChat">
+      <div class="chat-top">
+        <div class="subtabs">
+          <button class="subtab active" id="subPublic" type="button">Publik (Grup Saran)</button>
+          <button class="subtab" id="subAdmin" type="button">Kontak Resmi Admin</button>
+        </div>
+        <span class="auth-badge" id="roleBadge">Mode Tamu</span>
+      </div>
+
+      <div class="auth-box" id="authBox">
+        <div class="auth-row" id="loginForm">
+          <input id="loginUser" type="text" placeholder="Username admin" autocomplete="username" />
+          <input id="loginPass" type="password" placeholder="Password admin" autocomplete="current-password" />
+          <button class="btn btn-dark" id="loginBtn" type="button">Login Admin</button>
+        </div>
+        <div class="auth-row" id="logoutRow" style="display:none;align-items:center;justify-content:space-between;">
+          <span style="font-size:12.5px;font-weight:700;">Login aktif sebagai Admin (xitrash)</span>
+          <button class="btn btn-soft" id="logoutBtn" type="button">Logout</button>
+        </div>
+        <div class="auth-msg" id="authMsg">Tamu otomatis masuk Mode Tamu. Login khusus admin saja.</div>
+      </div>
+
+      <div id="viewPublic">
+        <div class="chat-box" id="chatList"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" placeholder="Tulis saran atau komentar di grup publik..." maxlength="300" required />
+          <button class="btn btn-accent" type="submit">Kirim</button>
+        </form>
+      </div>
+
+      <div id="viewAdminContact" style="display:none;">
+        <div class="contact-card">
+          <h3>Kontak Resmi Admin</h3>
+          <div><strong>Akun:</strong> cerita komik (@xi.trash)</div>
+          <div><strong>YouTube:</strong> <a href="https://www.youtube.com/@xitrashyuan" target="_blank" rel="noopener">@xitrashyuan</a></div>
+          <div><strong>Merchant QRIS:</strong> Kotoba han jue (NMID: ID1026505118541)</div>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:12px;">
+            Catatan: Chat di halaman statis GitHub Pages ini tersimpan lokal di browser perangkat (bukan server realtime).
+          </p>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
-    const DEFAULT_NOTE = "Scan QRIS di atas untuk mendukung cerita komik (@xi.trash).";
-    const STORAGE_KEY = "cerita_komik_qris_note_v1";
+    // Edit deskripsi ucapan terima kasih langsung di sini:
+    const DEFAULT_QRIS_NOTE =
+      "Saya sebagai pemilik akun ini mengucapkan terima kasih atas dukungannya. Anda bisa mendukung saya melalui QRIS ini. Terima kasih.";
 
-    const editorBox = document.getElementById("editorBox");
-    const inputNote = document.getElementById("inputNote");
-    const outNote = document.getElementById("outNote");
+    document.getElementById("qrisNote").textContent = DEFAULT_QRIS_NOTE;
 
-    function loadNote() {
-      let note = DEFAULT_NOTE;
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved && saved.trim()) note = saved;
-      } catch (_) {}
-      inputNote.value = note;
-      outNote.textContent = note;
+    // QRIS universal (mendukung png, jpg, jpeg, webp)
+    const QRIS_CANDIDATES = ["qris.png", "qris.jpg", "qris.jpeg", "qris.webp", "QRIS.png", "QRIS.jpg"];
+    const qrisImg = document.getElementById("qrisImg");
+    const qrisFallback = document.getElementById("qrisFallback");
+    let qrisIdx = 0;
+
+    qrisImg.addEventListener("error", () => {
+      qrisIdx += 1;
+      if (qrisIdx < QRIS_CANDIDATES.length) {
+        qrisImg.src = QRIS_CANDIDATES[qrisIdx];
+      } else {
+        qrisImg.style.display = "none";
+        qrisFallback.style.display = "block";
+      }
+    });
+
+    // Tabs utama
+    const tabQris = document.getElementById("tabQris");
+    const tabChat = document.getElementById("tabChat");
+    const panelQris = document.getElementById("panelQris");
+    const panelChat = document.getElementById("panelChat");
+
+    tabQris.addEventListener("click", () => {
+      tabQris.classList.add("active");
+      tabChat.classList.remove("active");
+      panelQris.classList.add("active");
+      panelChat.classList.remove("active");
+    });
+
+    tabChat.addEventListener("click", () => {
+      tabChat.classList.add("active");
+      tabQris.classList.remove("active");
+      panelChat.classList.add("active");
+      panelQris.classList.remove("active");
+    });
+
+    // Subtabs Chat
+    const subPublic = document.getElementById("subPublic");
+    const subAdmin = document.getElementById("subAdmin");
+    const viewPublic = document.getElementById("viewPublic");
+    const viewAdminContact = document.getElementById("viewAdminContact");
+
+    subPublic.addEventListener("click", () => {
+      subPublic.classList.add("active");
+      subAdmin.classList.remove("active");
+      viewPublic.style.display = "block";
+      viewAdminContact.style.display = "none";
+    });
+
+    subAdmin.addEventListener("click", () => {
+      subAdmin.classList.add("active");
+      subPublic.classList.remove("active");
+      viewAdminContact.style.display = "block";
+      viewPublic.style.display = "none";
+    });
+
+    // Login Admin (khusus admin; tamu tetap Mode Tamu)
+    const ADMIN_USER = "xitrash";
+    const ADMIN_PASS = "xitrash";
+    const SESSION_KEY = "xitrash_admin_session_v1";
+    const CHAT_KEY = "xitrash_public_chat_v1";
+
+    let isAdmin = false;
+    try { isAdmin = sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) {}
+
+    const roleBadge = document.getElementById("roleBadge");
+    const loginForm = document.getElementById("loginForm");
+    const logoutRow = document.getElementById("logoutRow");
+    const authMsg = document.getElementById("authMsg");
+    const loginUser = document.getElementById("loginUser");
+    const loginPass = document.getElementById("loginPass");
+
+    function renderAuth() {
+      roleBadge.textContent = isAdmin ? "Mode Admin" : "Mode Tamu";
+      loginForm.style.display = isAdmin ? "none" : "flex";
+      logoutRow.style.display = isAdmin ? "flex" : "none";
+      renderChat();
     }
 
-    inputNote.addEventListener("input", () => {
-      const val = inputNote.value.trim() || DEFAULT_NOTE;
-      outNote.textContent = val;
-      try { localStorage.setItem(STORAGE_KEY, val); } catch (_) {}
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const u = loginUser.value.trim();
+      const p = loginPass.value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdmin = true;
+        try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
+        loginUser.value = "";
+        loginPass.value = "";
+        authMsg.textContent = "Login admin berhasil.";
+        renderAuth();
+      } else {
+        authMsg.textContent = "Username atau password admin salah.";
+      }
     });
 
-    document.getElementById("toggleEditorBtn").addEventListener("click", () => {
-      editorBox.style.display = editorBox.style.display === "none" ? "block" : "none";
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      isAdmin = false;
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      authMsg.textContent = "Kembali ke Mode Tamu.";
+      renderAuth();
     });
 
-    document.getElementById("resetTextBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      loadNote();
+    // Grup Saran Publik
+    const DEFAULT_MESSAGES = [
+      { id: "init-1", author: "Admin (xitrash)", text: "Selamat datang di grup saran cerita komik. Silakan tulis masukan atau request cerita.", time: "Resmi" }
+    ];
+
+    function loadMessages() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CHAT_KEY) || "null");
+        if (Array.isArray(raw) && raw.length) return raw;
+      } catch (_) {}
+      return [...DEFAULT_MESSAGES];
+    }
+
+    function saveMessages(list) {
+      try { localStorage.setItem(CHAT_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+
+    const chatList = document.getElementById("chatList");
+
+    function renderChat() {
+      const list = loadMessages();
+      chatList.innerHTML = "";
+      list.forEach((m) => {
+        const el = document.createElement("div");
+        el.className = "msg";
+        const delBtn = isAdmin
+          ? `<button class="msg-del" type="button" data-id="${m.id}">Hapus</button>`
+          : "";
+        el.innerHTML = `
+          <div class="msg-head">
+            <span class="msg-author">${escapeHtml(m.author)}</span>
+            <span>${escapeHtml(m.time)} ${delBtn}</span>
+          </div>
+          <div>${escapeHtml(m.text)}</div>
+        `;
+        chatList.appendChild(el);
+      });
+      chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    chatList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".msg-del");
+      if (!btn || !isAdmin) return;
+      const id = btn.getAttribute("data-id");
+      const next = loadMessages().filter((m) => m.id !== id);
+      saveMessages(next);
+      renderChat();
     });
 
-    loadNote();
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const list = loadMessages();
+      const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      list.push({
+        id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
+        author: isAdmin ? "Admin (xitrash)" : "Tamu",
+        text,
+        time: now
+      });
+      saveMessages(list);
+      input.value = "";
+      renderChat();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    renderAuth();
   </script>
 </body>
 </html>
