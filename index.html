@@ -55,10 +55,7 @@
       font-weight: 600;
     }
 
-    .profile {
-      padding: 6px 16px 14px;
-      text-align: center;
-    }
+    .profile { padding: 6px 16px 14px; text-align: center; }
     .avatar-wrap {
       width: 92px;
       height: 92px;
@@ -75,23 +72,9 @@
       object-position: center 25%;
       display: block;
     }
-    .display-name {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-    }
-    .sub-handle {
-      margin: 2px 0 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .stats {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 12px;
-    }
+    .display-name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.2px; }
+    .sub-handle { margin: 2px 0 10px; font-size: 13px; color: var(--muted); }
+    .stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 12px; }
     .stat strong { display: block; font-size: 16px; }
     .stat span { font-size: 12px; color: var(--muted); }
 
@@ -103,20 +86,13 @@
       max-width: 390px;
       white-space: pre-line;
     }
-    .bio a {
-      color: #0b57d0;
-      text-decoration: none;
-      font-weight: 600;
-      word-break: break-all;
-    }
+    .bio a { color: #0b57d0; text-decoration: none; font-weight: 600; word-break: break-all; }
 
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 700;
     }
     .tab {
       padding: 11px 8px;
@@ -124,15 +100,12 @@
       color: var(--muted);
       background: transparent;
       border: 0;
-      border-radius: 0;
       border-bottom: 2px solid transparent;
       cursor: pointer;
       font-weight: 700;
+      font-size: 13px;
     }
-    .tab.active {
-      color: var(--text);
-      border-bottom-color: var(--text);
-    }
+    .tab.active { color: var(--text); border-bottom-color: var(--text); }
 
     .panel { display: none; padding: 14px 16px 18px; }
     .panel.active { display: block; }
@@ -144,6 +117,13 @@
       padding: 14px;
       text-align: center;
     }
+    .qr-note-top {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.55;
+      white-space: pre-line;
+    }
     .qr-card img {
       width: 100%;
       max-width: 300px;
@@ -154,21 +134,8 @@
     }
     .merchant { font-weight: 800; font-size: 15px; }
     .nmid { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .qr-note {
-      margin: 10px 0 0;
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.5;
-      white-space: pre-line;
-    }
-    .qr-fallback {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #b42318;
-      display: none;
-    }
+    .qr-fallback { margin-top: 8px; font-size: 12px; color: #b42318; display: none; }
 
-    /* Chat */
     .chat-top {
       display: flex;
       align-items: center;
@@ -177,10 +144,7 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .subtabs {
-      display: flex;
-      gap: 6px;
-    }
+    .subtabs { display: flex; gap: 6px; }
     .subtab {
       border: 1px solid var(--line);
       background: var(--surface);
@@ -191,19 +155,15 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .subtab.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
+    .subtab.active { background: var(--text); color: #fff; border-color: var(--text); }
     .auth-badge {
       font-size: 11.5px;
       font-weight: 700;
       padding: 5px 10px;
       border-radius: 999px;
       background: var(--surface);
-      color: var(--text);
     }
+
     .auth-box {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -211,11 +171,7 @@
       padding: 10px;
       margin-bottom: 10px;
     }
-    .auth-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .auth-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .auth-row input {
       flex: 1 1 120px;
       border: 1px solid #d5d7df;
@@ -224,22 +180,11 @@
       font-size: 12.5px;
       background: #fff;
     }
-    .btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn { border: 0; border-radius: 8px; padding: 8px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-dark { background: var(--text); color: #fff; }
     .btn-soft { background: #e6e7ec; color: var(--text); }
-    .auth-msg {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
+    .auth-msg { margin-top: 6px; font-size: 11.5px; color: var(--muted); }
 
     .chat-box {
       border: 1px solid var(--line);
@@ -253,35 +198,11 @@
       gap: 8px;
       margin-bottom: 10px;
     }
-    .msg {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
-    .msg-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
+    .msg { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+    .msg-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
     .msg-author { font-weight: 700; color: var(--text); }
-    .msg-del {
-      border: 0;
-      background: transparent;
-      color: #b42318;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 0;
-    }
-    .chat-form {
-      display: flex;
-      gap: 6px;
-    }
+    .msg-del { border: 0; background: transparent; color: #b42318; font-size: 11px; font-weight: 700; cursor: pointer; padding: 0; margin-left: 6px; }
+    .chat-form { display: flex; gap: 6px; }
     .chat-form input {
       flex: 1;
       border: 1px solid #d5d7df;
@@ -299,17 +220,14 @@
       font-size: 13px;
       line-height: 1.55;
     }
-    .contact-card h3 {
-      margin: 0 0 6px;
-      font-size: 14px;
-    }
+    .contact-card h3 { margin: 0 0 6px; font-size: 14px; }
   </style>
 </head>
 <body>
   <main class="phone-shell">
     <div class="topbar">
       <span class="handle">@xi.trash</span>
-      <span class="pill">Halaman Dukungan</span>
+      <span class="pill" id="rtStatus">Mode Lokal</span>
     </div>
 
     <section class="profile">
@@ -336,20 +254,18 @@ semoga menikmati</p>
       <button class="tab" id="tabChat" type="button">Chat</button>
     </div>
 
-    <!-- Tab 1: QRIS Resmi (Default) -->
     <section class="panel active" id="panelQris">
       <div class="qr-card">
+        <p class="qr-note-top" id="qrisNote"></p>
         <img id="qrisImg" src="qris.png" alt="QRIS Kotoba han jue" />
         <div class="merchant">Kotoba han jue</div>
         <div class="nmid">NMID: ID1026505118541 · A01</div>
-        <p class="qr-note" id="qrisNote"></p>
         <div class="qr-fallback" id="qrisFallback">
           File QRIS belum ditemukan. Pastikan ada <code>qris.png</code> atau <code>qris.jpg</code> di folder yang sama dengan <code>index.html</code>.
         </div>
       </div>
     </section>
 
-    <!-- Tab 2: Chat (Publik / Grup Saran & Kontak Resmi Admin) -->
     <section class="panel" id="panelChat">
       <div class="chat-top">
         <div class="subtabs">
@@ -386,78 +302,68 @@ semoga menikmati</p>
           <div><strong>Akun:</strong> cerita komik (@xi.trash)</div>
           <div><strong>YouTube:</strong> <a href="https://www.youtube.com/@xitrashyuan" target="_blank" rel="noopener">@xitrashyuan</a></div>
           <div><strong>Merchant QRIS:</strong> Kotoba han jue (NMID: ID1026505118541)</div>
-          <p style="margin:8px 0 0;color:var(--muted);font-size:12px;">
-            Catatan: Chat di halaman statis GitHub Pages ini tersimpan lokal di browser perangkat (bukan server realtime).
+          <p style="margin:8px 0 0;color:var(--muted);font-size:12px;" id="contactNote">
+            GitHub Pages saja tidak menyimpan pesan lintas perangkat. Isi FIREBASE_CONFIG.databaseURL untuk sinkronisasi bersama.
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <script>
-    // Edit deskripsi ucapan terima kasih langsung di sini:
+  <script type="module">
+    // Edit deskripsi di atas QRIS langsung di sini:
     const DEFAULT_QRIS_NOTE =
-      "Saya sebagai pemilik akun ini mengucapkan terima kasih atas dukungannya. Anda bisa mendukung saya melalui QRIS ini. Terima kasih.";
-
+      "saya sebagai pemilik aku ini mengucapkan terimasih atas dkunanya anda bisa mendukung saya melalu qris ini terimakasih";
     document.getElementById("qrisNote").textContent = DEFAULT_QRIS_NOTE;
 
-    // QRIS universal (mendukung png, jpg, jpeg, webp)
+    // Opsional: isi databaseURL Firebase Realtime Database agar pesan lintas perangkat tersimpan.
+    const FIREBASE_CONFIG = {
+      databaseURL: ""
+    };
+
+    // QRIS universal
     const QRIS_CANDIDATES = ["qris.png", "qris.jpg", "qris.jpeg", "qris.webp", "QRIS.png", "QRIS.jpg"];
     const qrisImg = document.getElementById("qrisImg");
     const qrisFallback = document.getElementById("qrisFallback");
     let qrisIdx = 0;
-
     qrisImg.addEventListener("error", () => {
       qrisIdx += 1;
-      if (qrisIdx < QRIS_CANDIDATES.length) {
-        qrisImg.src = QRIS_CANDIDATES[qrisIdx];
-      } else {
+      if (qrisIdx < QRIS_CANDIDATES.length) qrisImg.src = QRIS_CANDIDATES[qrisIdx];
+      else {
         qrisImg.style.display = "none";
         qrisFallback.style.display = "block";
       }
     });
 
-    // Tabs utama
+    // Tabs
     const tabQris = document.getElementById("tabQris");
     const tabChat = document.getElementById("tabChat");
     const panelQris = document.getElementById("panelQris");
     const panelChat = document.getElementById("panelChat");
-
     tabQris.addEventListener("click", () => {
-      tabQris.classList.add("active");
-      tabChat.classList.remove("active");
-      panelQris.classList.add("active");
-      panelChat.classList.remove("active");
+      tabQris.classList.add("active"); tabChat.classList.remove("active");
+      panelQris.classList.add("active"); panelChat.classList.remove("active");
     });
-
     tabChat.addEventListener("click", () => {
-      tabChat.classList.add("active");
-      tabQris.classList.remove("active");
-      panelChat.classList.add("active");
-      panelQris.classList.remove("active");
+      tabChat.classList.add("active"); tabQris.classList.remove("active");
+      panelChat.classList.add("active"); panelQris.classList.remove("active");
     });
 
-    // Subtabs Chat
+    // Subtabs
     const subPublic = document.getElementById("subPublic");
     const subAdmin = document.getElementById("subAdmin");
     const viewPublic = document.getElementById("viewPublic");
     const viewAdminContact = document.getElementById("viewAdminContact");
-
     subPublic.addEventListener("click", () => {
-      subPublic.classList.add("active");
-      subAdmin.classList.remove("active");
-      viewPublic.style.display = "block";
-      viewAdminContact.style.display = "none";
+      subPublic.classList.add("active"); subAdmin.classList.remove("active");
+      viewPublic.style.display = "block"; viewAdminContact.style.display = "none";
     });
-
     subAdmin.addEventListener("click", () => {
-      subAdmin.classList.add("active");
-      subPublic.classList.remove("active");
-      viewAdminContact.style.display = "block";
-      viewPublic.style.display = "none";
+      subAdmin.classList.add("active"); subPublic.classList.remove("active");
+      viewAdminContact.style.display = "block"; viewPublic.style.display = "none";
     });
 
-    // Login Admin (khusus admin; tamu tetap Mode Tamu)
+    // Auth Admin
     const ADMIN_USER = "xitrash";
     const ADMIN_PASS = "xitrash";
     const SESSION_KEY = "xitrash_admin_session_v1";
@@ -473,21 +379,38 @@ semoga menikmati</p>
     const loginUser = document.getElementById("loginUser");
     const loginPass = document.getElementById("loginPass");
 
+    let currentMessages = [];
+
+    function formatRelative(ts) {
+      if (!ts) return "Resmi";
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diffSec < 10) return "baru saja";
+      if (diffSec < 60) return `${diffSec} detik lalu`;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} menit lalu`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return `${diffHr} jam lalu`;
+      const diffDay = Math.floor(diffHr / 24);
+      return `${diffDay} hari lalu`;
+    }
+
+    function formatClock(ts) {
+      if (!ts) return "";
+      return new Date(Number(ts)).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
     function renderAuth() {
       roleBadge.textContent = isAdmin ? "Mode Admin" : "Mode Tamu";
       loginForm.style.display = isAdmin ? "none" : "flex";
       logoutRow.style.display = isAdmin ? "flex" : "none";
-      renderChat();
+      renderChat(currentMessages);
     }
 
     document.getElementById("loginBtn").addEventListener("click", () => {
-      const u = loginUser.value.trim();
-      const p = loginPass.value;
-      if (u === ADMIN_USER && p === ADMIN_PASS) {
+      if (loginUser.value.trim() === ADMIN_USER && loginPass.value === ADMIN_PASS) {
         isAdmin = true;
         try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
-        loginUser.value = "";
-        loginPass.value = "";
+        loginUser.value = ""; loginPass.value = "";
         authMsg.textContent = "Login admin berhasil.";
         renderAuth();
       } else {
@@ -502,38 +425,32 @@ semoga menikmati</p>
       renderAuth();
     });
 
-    // Grup Saran Publik
-    const DEFAULT_MESSAGES = [
-      { id: "init-1", author: "Admin (xitrash)", text: "Selamat datang di grup saran cerita komik. Silakan tulis masukan atau request cerita.", time: "Resmi" }
-    ];
-
-    function loadMessages() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(CHAT_KEY) || "null");
-        if (Array.isArray(raw) && raw.length) return raw;
-      } catch (_) {}
-      return [...DEFAULT_MESSAGES];
-    }
-
-    function saveMessages(list) {
-      try { localStorage.setItem(CHAT_KEY, JSON.stringify(list)); } catch (_) {}
-    }
-
     const chatList = document.getElementById("chatList");
+    const rtStatus = document.getElementById("rtStatus");
+    const contactNote = document.getElementById("contactNote");
 
-    function renderChat() {
-      const list = loadMessages();
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderChat(list) {
+      currentMessages = list;
       chatList.innerHTML = "";
       list.forEach((m) => {
         const el = document.createElement("div");
         el.className = "msg";
+        const clock = formatClock(m.ts);
+        const rel = formatRelative(m.ts);
+        const timeLabel = clock ? `${clock} · ${rel}` : (m.time || "Resmi");
         const delBtn = isAdmin
-          ? `<button class="msg-del" type="button" data-id="${m.id}">Hapus</button>`
+          ? `<button class="msg-del" type="button" data-id="${escapeHtml(m.id)}">Hapus</button>`
           : "";
         el.innerHTML = `
           <div class="msg-head">
             <span class="msg-author">${escapeHtml(m.author)}</span>
-            <span>${escapeHtml(m.time)} ${delBtn}</span>
+            <span>${escapeHtml(timeLabel)} ${delBtn}</span>
           </div>
           <div>${escapeHtml(m.text)}</div>
         `;
@@ -542,42 +459,91 @@ semoga menikmati</p>
       chatList.scrollTop = chatList.scrollHeight;
     }
 
-    chatList.addEventListener("click", (e) => {
+    let store = {
+      subscribe(cb) {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(CHAT_KEY) || "[]"); } catch (_) {}
+        if (!Array.isArray(list) || !list.length) {
+          list = [{ id: "init-1", author: "Admin (xitrash)", text: "Selamat datang di grup saran cerita komik.", time: "Resmi" }];
+        }
+        cb(list);
+      },
+      async add(msg) {
+        const next = [...currentMessages, msg];
+        try { localStorage.setItem(CHAT_KEY, JSON.stringify(next)); } catch (_) {}
+        renderChat(next);
+      },
+      async remove(id) {
+        const next = currentMessages.filter((m) => m.id !== id);
+        try { localStorage.setItem(CHAT_KEY, JSON.stringify(next)); } catch (_) {}
+        renderChat(next);
+      }
+    };
+
+    if (FIREBASE_CONFIG.databaseURL) {
+      try {
+        const [{ initializeApp }, dbMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js")
+        ]);
+        const app = initializeApp({ databaseURL: FIREBASE_CONFIG.databaseURL });
+        const db = dbMod.getDatabase(app);
+        const chatRef = dbMod.ref(db, "xitrash/public_chat");
+
+        rtStatus.textContent = "Sinkron Aktif";
+        contactNote.textContent = "Pesan tersinkronisasi lintas perangkat lewat Firebase Realtime Database.";
+
+        store = {
+          subscribe(cb) {
+            dbMod.onValue(chatRef, (snap) => {
+              const val = snap.val() || {};
+              const rows = Object.entries(val).map(([id, item]) => ({ id, ...item }));
+              rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+              cb(rows);
+            });
+          },
+          async add(msg) {
+            await dbMod.set(dbMod.ref(db, `xitrash/public_chat/${msg.id}`), msg);
+          },
+          async remove(id) {
+            await dbMod.remove(dbMod.ref(db, `xitrash/public_chat/${id}`));
+          }
+        };
+      } catch (_) {
+        rtStatus.textContent = "Fallback Lokal";
+      }
+    }
+
+    chatList.addEventListener("click", async (e) => {
       const btn = e.target.closest(".msg-del");
       if (!btn || !isAdmin) return;
-      const id = btn.getAttribute("data-id");
-      const next = loadMessages().filter((m) => m.id !== id);
-      saveMessages(next);
-      renderChat();
+      await store.remove(btn.getAttribute("data-id"));
     });
 
-    document.getElementById("chatForm").addEventListener("submit", (e) => {
+    document.getElementById("chatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("chatInput");
       const text = input.value.trim();
       if (!text) return;
-      const list = loadMessages();
-      const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      list.push({
-        id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
+      const now = Date.now();
+      const msg = {
+        id: `${now}-${Math.random().toString(36).slice(2, 6)}`,
+        ts: now,
         author: isAdmin ? "Admin (xitrash)" : "Tamu",
         text,
-        time: now
-      });
-      saveMessages(list);
+        time: formatClock(now)
+      };
       input.value = "";
-      renderChat();
+      await store.add(msg);
     });
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    // Perbarui label "detik/menit lalu" setiap 15 detik
+    setInterval(() => {
+      if (currentMessages.length) renderChat(currentMessages);
+    }, 15000);
 
     renderAuth();
+    store.subscribe((rows) => renderChat(rows));
   </script>
 </body>
 </html>
